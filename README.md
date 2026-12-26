@@ -1,2 +1,2 @@
 An OS for the ESP8266, because I can!
-THIS CODE IS NOT ADAPTED FOR MicroPython UNICORN
+I am now creating an OS for the ESP8266 in C++! (This repository is now archived)
