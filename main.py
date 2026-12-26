@@ -157,42 +157,7 @@ class MicroTerminal:
         except Exception as e: return "Runtime Error: {}".format(e)
 
     def cmd_update(self, args):
-        sta_if = network.WLAN(network.STA_IF)
-        if not sta_if.isconnected(): return "Error: Network is unreachable. Connect Wi-Fi first."
-        
-        gc.collect()
-        self.output("Contacting update server...")
-        try:
-            response = urequests.get(VERSION_URL)
-            server_version = float(response.text.strip())
-            response.close()
-            
-            if server_version <= self.version:
-                return "Your OS is already up to date (v{}).".format(self.version)
-            
-            self.output("New update found: v{}. Initializing download...".format(server_version))
-            gc.collect()
-            
-            response = urequests.get(CODE_URL)
-            if response.status_code == 200:
-                with open("main.new", "wb") as f:
-                    while True:
-                        chunk = response.raw.read(256)
-                        if not chunk: break
-                        f.write(chunk)
-                response.close()
-                
-                try: os.remove("main.py")
-                except: pass
-                os.rename("main.new", "main.py")
-                
-                self.output("OS upgraded successfully! System reboot...")
-                machine.reset()
-            else:
-                response.close()
-                return "Server returned error HTTP code: {}".format(response.status_code)
-        except Exception as e:
-            return "Update system crashed: {}".format(e)
+        print("Update service unavailable")
 
 
 terminal = MicroTerminal()
